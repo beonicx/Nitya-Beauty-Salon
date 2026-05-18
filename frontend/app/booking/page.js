@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Calendar, Clock, User, Scissors, CheckCircle, Phone, Mail, ArrowRight } from 'lucide-react';
 
@@ -19,7 +19,7 @@ const SERVICES_LIST = [
 const TIME_SLOTS = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
 const STYLISTS = ['Any', 'Priya', 'Sunita', 'Ritu', 'Meena'];
 
-export default function BookingPage() {
+function BookingPageContent() {
   const searchParams = useSearchParams();
   const [step, setStep] = useState(1);
   const [submitted, setSubmitted] = useState(false);
@@ -289,5 +289,18 @@ export default function BookingPage() {
         </div>
       </div>
     </div>
+  );
+}
+export default function BookingPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-cream pt-24 flex items-center justify-center">
+          Loading...
+        </div>
+      }
+    >
+      <BookingPageContent />
+    </Suspense>
   );
 }
